@@ -3,9 +3,11 @@
 Uso: python3 scripts/gerar-exemplos.py public/exemplos
 Precisa do Pillow e da fonte Liberation Sans (pacote fonts-liberation).
 """
+import os
 import sys, random, textwrap
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 out = sys.argv[1]
+os.makedirs(out, exist_ok=True)
 random.seed(7)
 F = "/usr/share/fonts/truetype/liberation/"
 def font(name, size): return ImageFont.truetype(F+name, size)
