@@ -1,0 +1,34 @@
+name: Gerar imagens
+
+# Gera as fotos de exemplo e os prints do README e salva no repositório.
+# Roda só quando é chamado pela aba Actions.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  imagens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: sudo apt-get install -y fonts-liberation
+      - run: pip install pillow
+      - run: python3 scripts/gerar-exemplos.py public/exemplos
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: |
+          npx vite preview --port 4173 --strictPort &
+          sleep 3
+          node scripts/gerar-prints.mjs http://localhost:4173/scanner-vegano/
+      - run: |
+          git config user.name "ggramosa"
+          git config user.email "ggramosa@users.noreply.github.com"
+          git add public/exemplos docs
+          git diff --cached --quiet || git commit -m "Fotos de exemplo e prints do README"
+          git push

@@ -1,0 +1,755 @@
+/*
+ * Visual inspirado no próprio rótulo: tabela nutricional (fios pretos grossos
+ * e finos, letra condensada) e o selo frontal de lupa dos alimentos brasileiros.
+ */
+:root {
+  --papel: #f4f1ea;
+  --branco: #fffdf8;
+  --tinta: #141414;
+  --cinza: #67635b;
+  --apagado: #a39e93;
+  --marca-texto: #f5cf3d;
+  --verde: #1f5a36;
+  --fio-grosso: 7px solid var(--tinta);
+  --fio-medio: 3px solid var(--tinta);
+  --fio: 1px solid var(--tinta);
+  --sans: "Archivo Variable", "Arial Narrow", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+#raiz {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* Topo ---------------------------------------------------------------- */
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 12px;
+  border-bottom: var(--fio-grosso);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.marca-lupa,
+.selo-lupa {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.marca-lupa::before,
+.selo-lupa::before {
+  content: "";
+  position: absolute;
+  inset: 0 5px 5px 0;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+}
+
+.marca-lupa::after,
+.selo-lupa::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 3.5px;
+  background: currentColor;
+  transform-origin: right center;
+  transform: rotate(45deg) translate(1px, 2px);
+}
+
+.topo-link {
+  font-size: 15px;
+  color: var(--cinza);
+}
+
+.pagina {
+  padding: 28px 0 40px;
+}
+
+/* Botões -------------------------------------------------------------- */
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 12px;
+}
+
+.botao {
+  padding: 14px 20px;
+  border: var(--fio-medio);
+  background: var(--branco);
+  font-weight: 700;
+  font-size: 17px;
+  font-stretch: 87%;
+}
+
+.botao:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.botao-principal {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.botao-principal:hover {
+  background: #333;
+}
+
+.botao-texto {
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Início -------------------------------------------------------------- */
+
+.inicio h1 {
+  margin: 8px 0 16px;
+  font-size: clamp(40px, 9vw, 68px);
+  line-height: 0.98;
+  font-weight: 800;
+  font-stretch: 70%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.sublinhado {
+  background: linear-gradient(transparent 62%, var(--marca-texto) 62%, var(--marca-texto) 92%, transparent 92%);
+}
+
+.inicio-texto {
+  max-width: 600px;
+  margin: 0;
+  font-size: 18px;
+}
+
+.dica {
+  margin: 0;
+  font-size: 15px;
+  color: var(--cinza);
+}
+
+.rotulo-secao {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-stretch: 87%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.exemplos {
+  margin-top: 40px;
+  padding-top: 10px;
+  border-top: var(--fio-medio);
+}
+
+.exemplos ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exemplo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+}
+
+.exemplo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #dcd7cc;
+  border: var(--fio);
+  filter: grayscale(0.3);
+}
+
+.exemplo span {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.exemplo:hover img {
+  filter: none;
+  outline: var(--fio-medio);
+}
+
+.exemplo:hover span {
+  text-decoration: underline;
+}
+
+.nota {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--cinza);
+}
+
+/* Lendo --------------------------------------------------------------- */
+
+.lendo-foto {
+  position: relative;
+  overflow: hidden;
+  max-height: 360px;
+  border: var(--fio-medio);
+  background: var(--branco);
+}
+
+.lendo-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 354px;
+  object-fit: contain;
+}
+
+.lendo-linha {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--marca-texto);
+  box-shadow: 0 0 0 1px var(--tinta);
+  animation: varrer 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes varrer {
+  from {
+    top: 4%;
+  }
+  to {
+    top: 94%;
+  }
+}
+
+.lendo-etapa {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+  font-weight: 600;
+}
+
+.lendo-pct {
+  font-family: var(--mono);
+}
+
+.barra {
+  height: 10px;
+  margin-bottom: 18px;
+  border: var(--fio);
+  background: var(--branco);
+}
+
+.barra-cheia {
+  height: 100%;
+  background: var(--tinta);
+  transition: width 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lendo-linha {
+    animation: none;
+    top: 50%;
+  }
+}
+
+/* Resultado: selo ----------------------------------------------------- */
+
+.selo {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border: var(--fio-medio);
+}
+
+.selo .selo-lupa {
+  width: 34px;
+  height: 34px;
+  margin-top: 4px;
+}
+
+.selo .selo-lupa::before {
+  inset: 0 8px 8px 0;
+  border-width: 4px;
+}
+
+.selo .selo-lupa::after {
+  width: 13px;
+  height: 5px;
+}
+
+.selo-titulo {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 36px);
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 70%;
+  text-transform: uppercase;
+}
+
+.selo-sub {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+
+.selo-animal {
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.selo-verificar {
+  background: var(--marca-texto);
+}
+
+.selo-vegano {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--branco);
+}
+
+.selo-vazio {
+  background: var(--branco);
+  border-style: dashed;
+}
+
+.marca-catalogo {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 6px solid var(--verde);
+  background: var(--branco);
+  font-size: 15px;
+}
+
+/* Resultado: tabela, no estilo da informação nutricional --------------- */
+
+.tabela {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: collapse;
+  border: var(--fio-medio);
+  background: var(--branco);
+  font-size: 15px;
+}
+
+.tabela caption {
+  padding: 8px 12px;
+  border: var(--fio-medio);
+  border-bottom: 0;
+  background: var(--branco);
+  text-align: left;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.tabela thead th {
+  padding: 6px 12px;
+  border-top: var(--fio);
+  border-bottom: var(--fio-grosso);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tabela tbody th,
+.tabela td {
+  padding: 10px 12px;
+  border-bottom: var(--fio);
+  vertical-align: top;
+  text-align: left;
+}
+
+.tabela tbody th {
+  width: 34%;
+  font-weight: 700;
+}
+
+.no-rotulo,
+.confira {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--cinza);
+  overflow-wrap: anywhere;
+}
+
+.confira {
+  color: var(--tinta);
+  font-style: italic;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etiqueta-animal {
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.etiqueta-talvez {
+  background: var(--marca-texto);
+}
+
+.etiqueta-tracos {
+  border: 1px dashed var(--tinta);
+}
+
+.explicacao {
+  color: #34312c;
+}
+
+/* Resultado: texto lido ----------------------------------------------- */
+
+.lido {
+  margin-top: 32px;
+  padding-top: 10px;
+  border-top: var(--fio-medio);
+}
+
+.lido-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lido-corpo.com-foto {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.lido-foto {
+  width: 100%;
+  border: var(--fio);
+}
+
+.texto-marcado,
+.editor {
+  margin: 0;
+  padding: 14px 16px;
+  border: var(--fio);
+  background: var(--branco);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.texto-marcado.vazio {
+  color: var(--apagado);
+}
+
+.editor {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  color: var(--tinta);
+}
+
+mark,
+.legenda span {
+  padding: 0 1px;
+  color: inherit;
+  background: none;
+}
+
+.marca-animal {
+  background: var(--tinta) !important;
+  color: var(--branco) !important;
+}
+
+.marca-talvez {
+  background: var(--marca-texto) !important;
+}
+
+.marca-tracos {
+  text-decoration: underline dashed 1.5px;
+  text-underline-offset: 4px;
+}
+
+.marca-fora {
+  color: var(--apagado) !important;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+.limites {
+  margin: 28px 0 0;
+  padding-top: 12px;
+  border-top: var(--fio);
+  font-size: 14px;
+  color: var(--cinza);
+}
+
+.aviso-erro {
+  padding: 18px 20px;
+  border: var(--fio-medio);
+  background: var(--branco);
+}
+
+/* Como funciona e glossário ------------------------------------------- */
+
+.glossario {
+  padding: 24px 0 40px;
+  border-top: var(--fio-grosso);
+}
+
+.glossario h2 {
+  margin: 0 0 14px;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 70%;
+  text-transform: uppercase;
+}
+
+.passos {
+  margin: 0 0 36px;
+  padding-left: 22px;
+}
+
+.passos li {
+  margin-bottom: 10px;
+}
+
+.passos li::marker {
+  font-weight: 800;
+}
+
+.glossario-titulo {
+  padding-top: 14px;
+  border-top: var(--fio-medio);
+}
+
+.busca {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: var(--fio-medio);
+  background: var(--branco);
+  font: inherit;
+}
+
+.contagem {
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--cinza);
+}
+
+.glossario-lista {
+  margin: 0 0 28px;
+  border-top: var(--fio);
+}
+
+.glossario-lista > div {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: var(--fio);
+  font-size: 15px;
+}
+
+.glossario-lista dt {
+  font-weight: 700;
+}
+
+.glossario-lista dd {
+  margin: 0;
+}
+
+.sinonimos {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--cinza);
+}
+
+.rodape {
+  padding: 18px 0 40px;
+  border-top: var(--fio-medio);
+  font-size: 14px;
+  color: var(--cinza);
+}
+
+.rodape p {
+  margin: 0 0 6px;
+}
+
+/* Celular ------------------------------------------------------------- */
+
+@media (max-width: 560px) {
+  html {
+    font-size: 16px;
+  }
+
+  .acoes .botao {
+    flex: 1 1 100%;
+  }
+
+  .exemplo span {
+    font-size: 13px;
+  }
+
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    border-bottom: var(--fio);
+  }
+
+  .tabela tbody th,
+  .tabela td {
+    border: 0;
+  }
+
+  .tabela tbody th {
+    width: auto;
+    padding-bottom: 2px;
+  }
+
+  .tabela td.explicacao {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .lido-corpo.com-foto {
+    grid-template-columns: 1fr;
+  }
+
+  .lido-foto {
+    max-height: 200px;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  .glossario-lista > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+.glossario-detalhes summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: var(--fio-medio);
+  cursor: pointer;
+  list-style: none;
+}
+
+.glossario-detalhes summary::-webkit-details-marker {
+  display: none;
+}
+
+.glossario-detalhes .glossario-titulo {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.glossario-abrir {
+  flex: none;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 2px solid currentColor;
+}
+
+.glossario-detalhes[open] .glossario-abrir {
+  visibility: hidden;
+}
